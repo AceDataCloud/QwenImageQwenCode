@@ -1,0 +1,25 @@
+{
+  "name": "qwen-image",
+  "version": "0.1.0",
+  "displayName": "Qwen Image",
+  "description": "Generate or edit Qwen Image images through Ace Data Cloud and retrieve the original task.",
+  "contextFileName": "QWEN.md",
+  "mcpServers": {
+    "qwen-image": {
+      "command": "uvx",
+      "args": [
+        "mcp-qwen-image==2026.11.30.1"
+      ],
+      "env": {
+        "ACEDATACLOUD_API_TOKEN": "${ACEDATACLOUD_QWEN_IMAGE_TOKEN}"
+      },
+      "includeTools": [
+        "qwen_image_generate",
+        "qwen_image_edit",
+        "qwen_image_list_models",
+        "qwen_image_get_task",
+        "qwen_image_get_tasks_batch"
+      ]
+    }
+  }
+}
