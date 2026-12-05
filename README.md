@@ -1,2 +1,27 @@
-# QwenImageQwenCode
-Native Qwen Code extension for Qwen Image through Ace Data Cloud.
+# Qwen Image
+
+<img src="assets/icon.png" width="72" alt="Qwen Image">
+
+[简体中文](readme/README_zh_Hans.md)
+
+Generate images from text or edit images using references through Ace Data Cloud, and retrieve the original task. Maintained by Ace Data Cloud for its API customers. The extension requires Qwen Code, Python 3.10 or later, and [uv](https://docs.astral.sh/uv/).
+
+## Install
+
+```sh
+qwen extensions install https://github.com/AceDataCloud/QwenImageQwenCode
+```
+
+Open [Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen) to obtain a key with access to this service. Set it as `ACEDATACLOUD_QWEN_IMAGE_TOKEN` in the environment that starts Qwen Code; the extension supplies it to the MCP subprocess. Keep the key out of prompts and project files.
+
+## First use
+
+Run `/qwen-image-guide` to read the installed package's local model reference. This does not verify the key, service access, balance, or current pricing. Check [current pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen) and the [service guide](https://platform.acedata.cloud/documents/qwen-image-mcp?utm_source=github&utm_medium=referral&utm_campaign=evergreen) before requesting an API operation. Operations may consume credits.
+
+For an asynchronous request, keep its returned task ID and use `qwen_image_get_task` to check that same task. A pending task is not a reason to submit a new generation. Show a result only after the task succeeds and its output is available.
+
+## Tools
+
+`qwen_image_generate`, `qwen_image_edit`, `qwen_image_list_models`, `qwen_image_get_task`, `qwen_image_get_tasks_batch`.
+
+The extension runs [mcp-qwen-image 2026.11.30.1](https://pypi.org/project/mcp-qwen-image/2026.11.30.1/) over stdio.
